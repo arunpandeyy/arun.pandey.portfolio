@@ -1,58 +1,62 @@
-'use client'
-
-import { useState } from 'react'
-import Header from './components/Header'
+import About, { Approach } from './components/About'
+import Contact from './components/Contact'
+import Experience from './components/Experience'
+import Footer from './components/Footer'
 import Hero from './components/Hero'
-import Skills from './components/Skills'
 import Projects from './components/Projects'
-import ProjectModal from './components/ProjectModal'
-import Services from './components/Services'
-import Metrics from './components/Metrics'
-import Terminal from './components/Terminal'
-import ContactModal from './components/ContactModal'
-import ChatBot from './components/ChatBot'
+import Skills from './components/Skills'
+import { SpotlightTracker } from './components/Effects'
+import ArchitectureLab from './components/journey/ArchitectureLab'
+import JourneyChapter from './components/journey/JourneyChapter'
+import JourneyShell from './components/journey/JourneyShell'
+import styles from './components/journey/Journey.module.css'
 
 export default function Home() {
-  const [showContactModal, setShowContactModal] = useState(false)
-  const [showChatBot, setShowChatBot] = useState(false)
-  const [expandedProject, setExpandedProject] = useState(null)
-
   return (
-    <div className="min-h-screen text-white overflow-x-hidden">
-      <Header onContactClick={() => setShowContactModal(true)} />
-      
-      <div className="pt-24 max-w-6xl mx-auto px-6 pb-12">
-        <Hero />
-        <Skills />
-        <Projects onProjectClick={setExpandedProject} />
-        <Services />
-        <Metrics />
-        <Terminal />
-      </div>
+    <JourneyShell>
+      <main id="main-content">
+        <div className={styles.intro}>
+          <Hero />
+        </div>
 
-      {showContactModal && (
-        <ContactModal onClose={() => setShowContactModal(false)} />
-      )}
-
-      {expandedProject && (
-        <ProjectModal 
-          project={expandedProject} 
-          onClose={() => setExpandedProject(null)} 
-        />
-      )}
-
-      {showChatBot && (
-        <ChatBot onClose={() => setShowChatBot(false)} />
-      )}
-
-      {!showChatBot && (
-        <button
-          onClick={() => setShowChatBot(true)}
-          className="fixed bottom-6 right-6 bg-gradient-to-r from-cyan-500 to-purple-600 p-4 rounded-full shadow-lg hover:shadow-purple-500/50 transition hover:scale-110 z-40 animate-pulse"
+        <JourneyChapter
+          id="architect"
+          number="01"
+          label="The architect"
+          title="Start with the system."
+          intro="I work from the shape of the problem toward secure, maintainable software—connecting product decisions to the systems that support them."
         >
-          💬
-        </button>
-      )}
-    </div>
+          <About />
+          <ArchitectureLab />
+          <Approach />
+        </JourneyChapter>
+
+        <JourneyChapter
+          id="builder"
+          number="02"
+          label="The builder"
+          title="Make the idea real."
+          intro="Explore selected products and the technologies behind them, from full-stack platforms to Web3 applications."
+        >
+          <Projects />
+          <Skills />
+        </JourneyChapter>
+
+        <JourneyChapter
+          id="engineer"
+          number="03"
+          label="The engineer"
+          title="Built through experience."
+          intro="A configurable timeline of professional experience, education, and ways to connect."
+        >
+          <Experience />
+          <Contact />
+        </JourneyChapter>
+      </main>
+
+      <Footer />
+      <div aria-hidden className="grain pointer-events-none fixed inset-0 z-[60]" />
+      <SpotlightTracker />
+    </JourneyShell>
   )
 }

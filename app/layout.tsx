@@ -1,36 +1,43 @@
-import type { Metadata } from "next";
-import "./styles/globals.css";
+import type { Metadata, Viewport } from 'next'
+import { Inter, Instrument_Serif, JetBrains_Mono, Space_Grotesk } from 'next/font/google'
+import './styles/globals.css'
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
+const serif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-serif-display',
+  display: 'swap',
+})
+const grotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-grotesk', display: 'swap' })
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono-code', display: 'swap' })
 
 export const metadata: Metadata = {
-  title: "Arun Pandey - Full-Stack Developer",
-  description: "Full-Stack Developer | Web3 Enthusiast | System Architect",
-  keywords: "developer, react, nextjs, blockchain, web3",
-  authors: [{ name: "Arun Pandey" }],
-};
+  title: 'Arun Pandey — Full Stack Developer',
+  description:
+    'Full Stack Developer building secure, scalable products with React, Node.js, TypeScript, FastAPI and Web3.',
+  keywords: ['Arun Pandey', 'Full Stack Developer', 'MERN', 'React', 'Node.js', 'FastAPI', 'Web3', 'TypeScript'],
+  authors: [{ name: 'Arun Pandey' }],
+  openGraph: {
+    title: 'Arun Pandey — Full Stack Developer',
+    description: 'Secure, scalable products across MERN, FastAPI and Web3.',
+    type: 'website',
+  },
+}
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  themeColor: '#f7f6f2',
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white overflow-x-hidden">
-        {/* Animated Background */}
-        <div className="fixed inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-40 -left-40 w-80 h-80 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-pulse"></div>
-          <div
-            className="absolute -bottom-40 -right-40 w-80 h-80 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-pulse"
-            style={{ animationDelay: "2s" }}
-          ></div>
-          <div
-            className="absolute top-1/2 left-1/2 w-96 h-96 bg-gradient-to-br from-green-400 to-cyan-500 rounded-full mix-blend-screen filter blur-3xl opacity-10 animate-pulse"
-            style={{ animationDelay: "1s" }}
-          ></div>
-        </div>
-
-        {children}
-      </body>
+    <html
+      lang="en"
+      data-theme="light"
+      className={`${inter.variable} ${serif.variable} ${grotesk.variable} ${mono.variable}`}
+    >
+      <body>{children}</body>
     </html>
-  );
+  )
 }

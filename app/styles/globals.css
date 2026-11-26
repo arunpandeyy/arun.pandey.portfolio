@@ -1,79 +1,347 @@
 @import "tailwindcss";
 
-@layer base {
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-      sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    @apply bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white overflow-x-hidden;
-  }
-
-  code {
-    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-      monospace;
-  }
+/* ---------- Design tokens: "engineering blueprint" — paper + deep teal ---------- */
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-2: #efede7;
+  --fg: #14181b;
+  --muted: #4a5157;
+  --subtle: #8b9096;
+  --line: #dddbd3;
+  --line-strong: #14181b;
+  --accent: #0c6067;
+  --accent-2: #5bc8bc;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(12, 96, 103, 0.08);
+  --ok: #16a34a;
+  --guide: rgba(20, 24, 27, 0.07);
+  color-scheme: light;
 }
 
-@layer components {
-  .btn-primary {
-    @apply px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 hover:shadow-lg hover:shadow-cyan-500/50 text-white rounded-lg font-semibold transition transform hover:scale-105;
-  }
-
-  .btn-secondary {
-    @apply px-8 py-3 border-2 border-cyan-500 hover:bg-cyan-500/10 text-cyan-400 rounded-lg font-semibold transition transform hover:scale-105;
-  }
-
-  .card-base {
-    @apply p-6 bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-slate-700 rounded-xl hover:border-cyan-500/50 transition;
-  }
-
-  .text-gradient {
-    @apply bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent;
-  }
+[data-theme="dark"] {
+  --bg: #0b0f10;
+  --surface: #111719;
+  --surface-2: #172024;
+  --fg: #e6ecef;
+  --muted: #a9b6c1;
+  --subtle: #6b7780;
+  --line: #222d31;
+  --line-strong: #c5d0d8;
+  --accent: #5bc8bc;
+  --accent-2: #0e7490;
+  --accent-fg: #062326;
+  --accent-soft: rgba(91, 200, 188, 0.1);
+  --ok: #22c55e;
+  --guide: rgba(197, 208, 216, 0.06);
+  color-scheme: dark;
 }
 
-@layer utilities {
-  .glass {
-    @apply bg-white/10 backdrop-blur-md border border-white/20;
-  }
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
 
-  .gradient-text {
-    @apply bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent;
-  }
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-serif-display), ui-serif, Georgia, serif;
+  --font-mono: var(--font-mono-code), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Scrollbar Styling */
-::-webkit-scrollbar {
-  width: 8px;
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
-::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.5);
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(34, 211, 238, 0.5);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 211, 238, 0.8);
-}
-
-/* Selection Styling */
 ::selection {
-  background-color: rgba(34, 211, 238, 0.3);
-  color: #22d3ee;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Blueprint details ---------- */
+/* Small solid squares on two corners of a framed box. */
+.frame-corners {
+  position: relative;
+}
+.frame-corners::before,
+.frame-corners::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+}
+.frame-corners::before {
+  top: -8px;
+  right: 22%;
+}
+.frame-corners::after {
+  bottom: -8px;
+  left: -8px;
+}
+
+/* Bracket corners that slide in on hover. */
+.brackets {
+  position: relative;
+}
+.brackets::before,
+.brackets::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+.brackets::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+  transform: translate(4px, 4px);
+}
+.brackets::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+  transform: translate(-4px, -4px);
+}
+.brackets:hover::before,
+.brackets:hover::after {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Motion ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes underline-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+.underline-in {
+  transform-origin: left;
+  animation: underline-in 0.9s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+.animate-marquee-reverse {
+  animation: marquee 32s linear infinite reverse;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes ping-soft {
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+.ping-soft {
+  animation: ping-soft 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .fade-up,
+  .underline-in,
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .caret,
+  .ping-soft {
+    animation: none;
+  }
+}
+
+/* ======================================================================
+   Polish layer: grain, spotlight, buttons, diagram, editorial band
+   ====================================================================== */
+
+/* Paper grain over the whole page — very faint, adds tactile depth. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+}
+[data-theme="dark"] .grain {
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+}
+
+/* Soft light that follows the cursor across cards (position set by SpotlightTracker). */
+.spotlight {
+  --mx: -1000px;
+  --my: -1000px;
+  background-image: radial-gradient(420px circle at var(--mx) var(--my), var(--accent-soft), transparent 45%);
+}
+
+/* Solid button: a sheen sweeps across on hover. */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 40%;
+  transform: skewX(-20deg) translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.btn-sheen:hover::after {
+  transform: skewX(-20deg) translateX(480%);
+}
+
+/* Outline button: tint sweeps in from the left. */
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent-soft);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.btn-sweep:hover::before {
+  transform: scaleX(1);
+}
+
+/* Hero system diagram: dashed links drift, packets travel along them. */
+@keyframes dash-drift {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.link-dash {
+  stroke-dasharray: 4 4;
+  animation: dash-drift 1.2s linear infinite;
+}
+@keyframes node-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+.node-pulse {
+  animation: node-pulse 2.4s ease-in-out infinite;
+}
+
+/* Outlined serif words for the editorial band. */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
+  opacity: 0.55;
+}
+.animate-band {
+  animation: marquee 45s linear infinite;
+}
+
+/* Scroll progress bar under the nav. */
+.progress-bar {
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-dash,
+  .node-pulse,
+  .animate-band {
+    animation: none;
+  }
+  .btn-sheen::after,
+  .btn-sweep::before {
+    transition: none;
+  }
+}
+
+/* Blueprint grid fill for placeholder panels. */
+.card-panel {
+  background-image:
+    radial-gradient(360px circle at 50% 40%, var(--accent-soft), transparent 65%),
+    linear-gradient(to right, var(--guide) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--guide) 1px, transparent 1px);
+  background-size: auto, 24px 24px, 24px 24px;
 }

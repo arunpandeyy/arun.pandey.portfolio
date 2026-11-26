@@ -1,0 +1,520 @@
+.journey {
+  --bg: #07111c;
+  --surface: #0c1a28;
+  --surface-2: #102334;
+  --fg: #eaf3fa;
+  --muted: #a7bbc9;
+  --subtle: #718b9c;
+  --line: #20394a;
+  --line-strong: #b6d2e3;
+  --accent: #52d6e8;
+  --accent-2: #6ea8ff;
+  --accent-fg: #06121c;
+  --accent-soft: rgba(82, 214, 232, 0.11);
+  --ok: #56d6a4;
+  --guide: rgba(182, 210, 227, 0.07);
+  position: relative;
+  min-height: 100vh;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 82% 4%, rgba(35, 122, 175, 0.14), transparent 34rem),
+    radial-gradient(ellipse at 7% 26%, rgba(28, 93, 140, 0.08), transparent 35rem),
+    var(--bg);
+  color: var(--fg);
+  color-scheme: dark;
+}
+
+.journey[data-theme="light"] {
+  --bg: #f3f8fc;
+  --surface: #ffffff;
+  --surface-2: #eaf3f8;
+  --fg: #102333;
+  --muted: #435d70;
+  --subtle: #718b9c;
+  --line: #d3e2eb;
+  --line-strong: #304c60;
+  --accent: #087f9a;
+  --accent-2: #346fcb;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(8, 127, 154, 0.1);
+  --ok: #16835d;
+  --guide: rgba(16, 35, 51, 0.07);
+  background:
+    radial-gradient(ellipse at 82% 4%, rgba(35, 122, 175, 0.12), transparent 34rem),
+    radial-gradient(ellipse at 7% 26%, rgba(28, 93, 140, 0.06), transparent 35rem),
+    var(--bg);
+  color-scheme: light;
+}
+
+.journey[data-theme="light"] .header {
+  border-color: rgba(48, 76, 96, 0.13);
+  background: rgba(243, 248, 252, 0.9);
+}
+
+.journey[data-theme="light"] .experienceCard {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(234, 243, 248, 0.96));
+}
+
+.journey[data-theme="light"] .experienceStack span {
+  color: var(--muted);
+}
+
+.intro {
+  position: relative;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  isolation: isolate;
+}
+
+.intro::before {
+  position: absolute;
+  z-index: -1;
+  top: 4rem;
+  right: 2rem;
+  width: min(52vw, 42rem);
+  height: 34rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(40, 137, 185, 0.12), transparent 68%);
+  content: "";
+  pointer-events: none;
+}
+
+.intro :global(section[id="top"]) {
+  min-height: min(850px, calc(100svh - 4.5rem));
+  align-content: center;
+  padding-top: 6rem;
+  padding-bottom: 5rem;
+}
+
+.skipLink {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  padding: 0.75rem 1rem;
+  color: var(--fg);
+}
+
+.skipLink:focus {
+  transform: translateY(0);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid rgba(147, 181, 202, 0.13);
+  background: rgba(7, 17, 28, 0.88);
+  backdrop-filter: blur(18px);
+}
+
+.nav {
+  display: flex;
+  min-height: 4.5rem;
+  max-width: 76rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.brandMark {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid rgba(82, 214, 232, 0.54);
+  border-radius: 0.65rem;
+  background: rgba(82, 214, 232, 0.1);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 650;
+  letter-spacing: 0.015em;
+}
+
+.chapterNav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.chapterLink,
+.chapterLinkActive {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 0.55rem;
+  padding: 0.62rem 0.75rem;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 550;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.chapterLink span,
+.chapterLinkActive span,
+.chapterKicker span {
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+}
+
+.chapterLink:hover,
+.chapterLinkActive {
+  background: rgba(82, 214, 232, 0.09);
+  color: var(--fg);
+}
+
+.chapterLinkActive span {
+  color: var(--accent);
+}
+
+.contactLink {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(82, 214, 232, 0.4);
+  border-radius: 0.6rem;
+  padding: 0.62rem 0.82rem;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.contactLink:hover {
+  border-color: var(--accent);
+  background: rgba(82, 214, 232, 0.1);
+}
+
+.progressTrack {
+  height: 2px;
+  background: rgba(82, 214, 232, 0.08);
+}
+
+.progressFill {
+  width: 100%;
+  height: 100%;
+  transform: scaleX(var(--journey-progress, 0));
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 12px rgba(82, 214, 232, 0.55);
+  will-change: transform;
+}
+
+.chapter {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 6rem 1.5rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.chapter + .chapter {
+  border-top: 1px solid rgba(147, 181, 202, 0.13);
+}
+
+.chapterHeading {
+  max-width: 48rem;
+  margin-bottom: 2.5rem;
+}
+
+.chapterKicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.chapterKicker::after {
+  width: 2.75rem;
+  height: 1px;
+  background: rgba(82, 214, 232, 0.6);
+  content: "";
+}
+
+.chapterTitle {
+  margin: 1rem 0 0;
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 620;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+}
+
+.chapterIntro {
+  max-width: 42rem;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.chapterContent {
+  min-width: 0;
+}
+
+.journey :global(.reveal) {
+  transition-duration: 500ms;
+}
+
+.journey :global(section[id="about"]),
+.journey :global(section[id="approach"]),
+.journey :global(section[id="experience"]),
+.journey :global(section[id="projects"]),
+.journey :global(section[id="skills"]),
+.journey :global(section[id="contact"]) {
+  border-color: transparent;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.experienceCard {
+  overflow: hidden;
+  border: 1px solid rgba(147, 181, 202, 0.16);
+  border-radius: 0.9rem;
+  background: linear-gradient(145deg, rgba(16, 35, 52, 0.84), rgba(10, 23, 36, 0.9));
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.experienceCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(82, 214, 232, 0.42);
+}
+
+.experienceMeta {
+  display: flex;
+  min-height: 2.8rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(147, 181, 202, 0.12);
+  padding: 0.7rem 1.5rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+.currentStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #78e1b5;
+}
+
+.currentStatus i {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.experienceBody {
+  position: relative;
+  padding: 1.4rem 1.5rem 1.5rem;
+}
+
+.experienceTitle {
+  margin: 0;
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.experienceCompany {
+  margin: 0.35rem 0 0;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 550;
+}
+
+.experienceIcon {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  color: var(--subtle);
+}
+
+.experiencePoints {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  list-style: none;
+}
+
+.experiencePoints li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.experiencePoints li::before {
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 0.35rem;
+  height: 1px;
+  background: var(--accent);
+  content: "";
+}
+
+.experienceStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.3rem;
+}
+
+.experienceStack span {
+  border: 1px solid rgba(147, 181, 202, 0.16);
+  border-radius: 999px;
+  padding: 0.32rem 0.65rem;
+  color: #b9cbd8;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+}
+
+@media (max-width: 760px) {
+  .nav {
+    min-height: 4rem;
+    gap: 0.75rem;
+    padding: 0 1rem;
+  }
+
+  .brandName {
+    display: none;
+  }
+
+  .chapterNav {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chapterNav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chapterLink,
+  .chapterLinkActive {
+    flex: 0 0 auto;
+    gap: 0.35rem;
+    padding: 0.58rem;
+    font-size: 0.74rem;
+  }
+
+  .contactLink {
+    padding: 0.55rem 0.65rem;
+    font-size: 0;
+  }
+
+  .themeToggle {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .contactLink svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .chapter {
+    padding: 4.25rem 1rem;
+    scroll-margin-top: 4.5rem;
+  }
+
+  .intro {
+    padding: 0 1rem;
+  }
+
+  .intro :global(section[id="top"]) {
+    min-height: auto;
+    padding-top: 6rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .chapterHeading {
+    margin-bottom: 1.75rem;
+  }
+
+  .journey :global(section[id="about"]),
+  .journey :global(section[id="approach"]),
+  .journey :global(section[id="experience"]),
+  .journey :global(section[id="projects"]),
+  .journey :global(section[id="skills"]),
+  .journey :global(section[id="contact"]) {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .experienceMeta {
+    padding: 0.65rem 1rem;
+    font-size: 0.61rem;
+  }
+
+  .experienceBody {
+    padding: 1.2rem 1rem 1.25rem;
+  }
+
+  .experienceIcon {
+    top: 1.25rem;
+    right: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapterLink,
+  .chapterLinkActive,
+  .contactLink,
+  .themeToggle,
+  .experienceCard {
+    transition: none;
+  }
+
+  .experienceCard:hover {
+    transform: none;
+  }
+
+  .progressFill {
+    will-change: auto;
+  }
+}
